@@ -6,7 +6,9 @@
 </head>
 <body>
 <meta charset="UTF-8">
-<!-- PIXEL: pega aqui tu Meta Pixel (o Utmify) cuando lo tengas -->
+<!-- UTMIFY: script de UTMs (lleva las UTMs del anuncio al checkout de Hotmart en el parametro src) -->
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
+<!-- PIXEL UTMIFY: pega aqui el script del Pixel Utmify cuando lo crees en Utmify > Integraciones > Pixel -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="929 no-prep and low-prep January winter printables for Preschool and Kindergarten: math, literacy, science, fine motor, morning tubs and 6 theme units.">
 <link rel="preload" as="image" href="img/hero.webp">
@@ -1262,6 +1264,8 @@ window.cpcGoCheckout = function(){
   var btn=document.getElementById('cpc-btn');
   btn.innerHTML='⏳ Loading secure checkout…';
   btn.disabled=true;
+  var a=document.getElementById('cpc-link');
+  if(a && a.href && a.href.indexOf('checkoutMode=10')>-1 && a.href!==CHECKOUT_URL){window.location.href=a.href;return;}
   var q=window.location.search?window.location.search.replace(/^\?/,'&'):'';
   window.location.href=CHECKOUT_URL+q;
 };
@@ -1282,5 +1286,6 @@ updateTotals();
 initBumpLabels();
 })();
 </script>
+<a id="cpc-link" href="https://pay.hotmart.com/M109055175I?checkoutMode=10" style="display:none" aria-hidden="true" tabindex="-1">checkout</a>
 </body>
 </html>
