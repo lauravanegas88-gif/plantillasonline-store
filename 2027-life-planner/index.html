@@ -1239,7 +1239,7 @@ var MAIN_PRICE   = 2700;    /* $27.00 */
 var MAIN_COMPARE = 15400;    /* $154.00 */
 var BUMP_PRICES  = [];  /* los order bumps se ofrecen en el checkout de Hotmart */  /* [precio, compare] por cada order bump */
 /* IDs de variante reales de Shopify (numericos). */
-var CHECKOUT_URL = '';
+var CHECKOUT_URL = 'https://pay.hotmart.com/I109267030O?checkoutMode=10';
 /* Los order bumps toman su ID del atributo data-variant de cada checkbox. */
 /* ===================================================================== */
 function fmt(c){ return '$'+(c/100).toFixed(2); }
@@ -1300,6 +1300,6 @@ updateTotals();
 initBumpLabels();
 })();
 </script>
-<a id="cpc-link" href="#" style="display:none" aria-hidden="true" tabindex="-1">checkout</a>
+<a id="cpc-link" href="https://pay.hotmart.com/I109267030O?checkoutMode=10" style="display:none" aria-hidden="true" tabindex="-1">checkout</a>
 </body>
 </html>
