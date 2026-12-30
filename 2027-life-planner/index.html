@@ -1299,6 +1299,45 @@ updateTotals();
 initBumpLabels();
 })();
 </script>
+<!-- BARRA FIJA: baja a la oferta. No poner aqui la flecha de AddToCart ni el texto del boton de pago (UTMify los cuenta). Si cambia el precio, cambiarlo aqui. -->
+<style>
+#cm-sticky{position:fixed;left:0;right:0;bottom:0;z-index:9990;display:flex;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);box-shadow:0 -4px 18px rgba(0,0,0,.14);transform:translateY(110%);visibility:hidden;transition:transform .28s ease,visibility .28s}
+#cm-sticky.on{transform:none;visibility:visible}
+#cm-sticky button{width:100%;max-width:460px;min-height:50px;border:0;border-radius:8px;background:linear-gradient(180deg,#2F9E57,#217A41);color:#fff;font:700 17px/1.2 'Montserrat','Poppins',sans-serif;letter-spacing:.02em;cursor:pointer}
+#cm-sticky button:focus-visible{outline:3px solid #1b1b1b;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#cm-sticky{transition:none}}
+</style>
+<div id="cm-sticky"><button type="button">GET YOUR PLANNER · $27</button></div>
+<script>
+(function(){
+  var bar=document.getElementById('cm-sticky'),offer=document.getElementById('cm-comprar');
+  var stops=[offer].concat([].slice.call(document.querySelectorAll('#cm-wrap .cta-button'))),queued=false;
+  function seen(el){var r=el.getBoundingClientRect();return r.height>0&&r.top<innerHeight-60&&r.bottom>0;}
+  function update(){
+    queued=false;
+    var cart=document.getElementById('cpc-drawer');
+    var open=cart&&getComputedStyle(cart).display!=='none';
+    bar.classList.toggle('on',window.pageYOffset>innerHeight*.6&&!open&&!stops.some(seen));
+  }
+  function ask(){if(!queued){queued=true;requestAnimationFrame(update);}}
+  bar.querySelector('button').addEventListener('click',function(){
+    var soft=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+    offer.scrollIntoView({behavior:soft?'smooth':'auto',block:'start'});
+    /* las secciones se pintan al llegar y cambian de alto: se corrige al parar */
+    var last=-1,n=0,stop=false;
+    ['wheel','touchstart','keydown'].forEach(function(e){addEventListener(e,function(){stop=true;},{once:true,passive:true});});
+    var id=setInterval(function(){
+      var y=window.pageYOffset;
+      if(stop||++n>40){clearInterval(id);return;}
+      if(y===last){if(Math.abs(offer.getBoundingClientRect().top)<4){clearInterval(id);return;}offer.scrollIntoView({block:'start'});}
+      last=y;
+    },120);
+  });
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+  document.addEventListener('click',function(){setTimeout(update,30);});
+  update();
+})();
+</script>
 <a id="cpc-link" href="https://pay.hotmart.com/I109267030O?checkoutMode=10" style="display:none" aria-hidden="true" tabindex="-1">checkout</a>
 </body>
 </html>
